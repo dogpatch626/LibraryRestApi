@@ -3,9 +3,8 @@ package com.library.service;
 import com.library.service.models.Book;
 import com.library.service.services.LibraryService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -29,4 +28,17 @@ public class LibraryController {
     public Collection<Book> index() {
         return this.libraryService.getAllBooks();
     }
+
+    @PostMapping("/")
+    public ResponseEntity<String> addBook(@RequestBody Book book) {
+
+        boolean setPassedBook = this.libraryService.setBook(book);
+
+        if(setPassedBook) {
+            return ResponseEntity.ok("Book added");
+        }
+        return ResponseEntity.status(409).body("Book already exists");
+
+    }
+
 }

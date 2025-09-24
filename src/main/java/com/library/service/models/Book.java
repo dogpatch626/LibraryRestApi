@@ -10,4 +10,8 @@ public class Book {
     @JsonProperty("Title")
     public String Title;
 
+    public Book(int id, String title) {
+        this.id = id;
+        Title = title;
+    }
 }

@@ -44,4 +44,8 @@ public class LibraryService {
     public Collection<Book> getAllBooks() {
         return this.library.getAll();
     }
+
+    public boolean setBook(Book book) {
+        return this.library.setBook(book.Title, book);
+    }
 }
